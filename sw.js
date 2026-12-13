@@ -1,4 +1,4 @@
-const PREFIX='life-in-color-'+new URL(self.registration.scope).pathname+'-';const CACHE=PREFIX+'v18-delete-20261213';const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const PREFIX='life-in-color-'+new URL(self.registration.scope).pathname+'-';const CACHE=PREFIX+'v21-painted-lemon';const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
